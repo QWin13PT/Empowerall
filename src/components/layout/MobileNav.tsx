@@ -75,11 +75,6 @@ export function MobileNav({
       if (event.key !== "Escape") {
         return;
       }
-      if (
-        header?.querySelector('[aria-haspopup="listbox"][aria-expanded="true"]')
-      ) {
-        return;
-      }
       setOpen(false);
       buttonRef.current?.focus();
     };

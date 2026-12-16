@@ -20,9 +20,17 @@ type NeedCardProps = {
   body: string;
   surface: NeedSurface;
   src?: string;
+  alt?: string;
 };
 
-export function NeedCard({ index, title, body, surface, src }: NeedCardProps) {
+export function NeedCard({
+  index,
+  title,
+  body,
+  surface,
+  src,
+  alt = "",
+}: NeedCardProps) {
   return (
     <article
       className={cn(
@@ -34,7 +42,7 @@ export function NeedCard({ index, title, body, surface, src }: NeedCardProps) {
         <>
           <ImageCard
             src={src}
-            alt=""
+            alt={alt}
             aspect="auto"
             sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw"
             className="outline-image-outline-inverse absolute inset-0 rounded-2xl"

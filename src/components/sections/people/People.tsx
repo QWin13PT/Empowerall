@@ -3,38 +3,49 @@ import { Section } from "@/components/layout/Section";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container, DisplayHeading, Eyebrow, Text } from "@/components/ui";
 import { peopleActors } from "@/content/people";
+import { cn } from "@/lib/cn";
+import { PeopleActorLabel } from "./PeopleActorLabel";
+
+const rollClassName =
+  "transition-transform duration-spring ease-spring motion-reduce:transition-none";
 
 export async function People() {
   const t = await getTranslations();
 
   return (
-    <Section id="people" labelledBy="people-title" tone="inverse">
+    <Section id="people" labelledBy="people-title">
       <Container width="wide">
         <Reveal className="max-w-narrow">
-          <Eyebrow className="text-text-inverse-muted">
-            {t("people.eyebrow")}
-          </Eyebrow>
-          <DisplayHeading
-            as="h2"
-            id="people-title"
-            size="md"
-            className="text-text-inverse mt-4"
-          >
+          <Eyebrow>{t("people.eyebrow")}</Eyebrow>
+          <DisplayHeading as="h2" id="people-title" size="md" className="mt-4">
             {t("people.title")}
           </DisplayHeading>
-          <Text tone="inverseMuted" className="mt-5">
+          <Text tone="muted" className="mt-5">
             {t("people.intro")}
           </Text>
         </Reveal>
         <ul className="mt-12 grid gap-x-10 gap-y-6 md:grid-cols-2">
-          {peopleActors.map((actor, index) => (
-            <li key={actor.id} className="border-border-inverse border-t pt-4">
-              <p className="text-body-sm text-text-inverse-muted font-sans tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <p className="text-display-md text-text-inverse mt-2 font-sans font-semibold">
-                {t(actor.labelKey)}
-              </p>
+          {peopleActors.map((actor) => (
+            <li key={actor.id} className="group border-border border-t pt-5">
+              <div className="relative overflow-hidden">
+                <PeopleActorLabel
+                  icon={actor.icon}
+                  label={t(actor.labelKey)}
+                  className={cn(
+                    rollClassName,
+                    "group-hover:-translate-y-full motion-reduce:group-hover:translate-y-0",
+                  )}
+                />
+                <PeopleActorLabel
+                  aria-hidden
+                  icon={actor.icon}
+                  label={t(actor.labelKey)}
+                  className={cn(
+                    rollClassName,
+                    "absolute inset-0 translate-y-full group-hover:translate-y-0 motion-reduce:hidden",
+                  )}
+                />
+              </div>
             </li>
           ))}
         </ul>

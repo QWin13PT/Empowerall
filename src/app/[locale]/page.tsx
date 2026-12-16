@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { Approach } from "@/components/sections/approach/Approach";
 import { Challenge } from "@/components/sections/challenge/Challenge";
+import { Farmers } from "@/components/sections/farmers/Farmers";
 import { Hero } from "@/components/sections/hero/Hero";
 import { LivingLabs } from "@/components/sections/living-labs/LivingLabs";
 import { Needs } from "@/components/sections/needs/Needs";
@@ -30,6 +31,7 @@ export default async function HomePage({
       <Approach />
       <LivingLabs />
       <People />
+      <Farmers />
       <Partners />
     </>
   );

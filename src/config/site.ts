@@ -11,6 +11,9 @@ export const site = {
     facebook: "",
     instagram: "",
   },
+  newsletter: {
+    action: "",
+  },
   legal: {
     privacy: "",
     cookies: "",
@@ -19,7 +22,6 @@ export const site = {
 
 export const localeOpenGraph: Record<Locale, string> = {
   en: "en_US",
-  "pt-PT": "pt_PT",
 };
 
 export const navItems = [

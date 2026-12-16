@@ -4,6 +4,58 @@ All notable work on the EMPOWERALL landing page is recorded here, as one report 
 
 ## [Unreleased]
 
+### 2026-12-16
+
+**Summary**
+Applied Pablo's feedback as relayed by Silvia. The landing page is now English-only. It has the new Trnava and Plaine et Val de Sèvre photos, a "For farmers" teaser, People icons, all six national funder logos with the funding statement, and a footer that hides anything not yet confirmed. A newsletter banner now sits just above the dark footer, built and visible but not yet connected. The Doñana photo and the Mailchimp account are the only items from the list still waiting on Silvia.
+
+**Done**
+- **Key facts:** each figure is in the HTML once (4, 4, 13), so screen readers and text extraction no longer read "4 4" or "13 13". The count-up animation still plays.
+- **Living Labs:** Trnava uses the new LTSER photo, which also replaces the Slovakia photo on the "Voice" barrier card. Plaine et Val de Sèvre uses the new rapeseed photo. On mobile the cards follow the text order: Spain, France, Romania, Slovakia. The desktop map is unchanged.
+- **People at the centre:** back to the earlier two-column list with large labels and a divider above each, but each audience now shows its colour icon beside the label in place of the 01–08 numbers. The section moved from the dark green band to white so the icons read properly. On hover, each icon and label rolls up and out while a copy springs up from below (900ms spring with a slight overshoot, CSS only, off under reduced motion and on touch).
+- **Our Approach:** the stacked card animation, card shadows and floating step counter are gone. On desktop the intro stays pinned on the left while the six steps scroll on the right as a plain list separated by dividers, as in People. Steps are labelled "01/06" to "06/06".
+- **For farmers:** a new teaser after People, on the dark green band, with Silvia's text and a "Coming in January 2027" badge. It is not in the navigation.
+- **Partners:** the ILE (Slovak Academy of Sciences) logo replaces the old one. Árvore links to arvore.pt, the University of Bucharest links to unibuc.ro, the Asociación de Agricultores Puerta de Doñana links to puertadedonana.org, and CEBC is named "Centre of Biological Studies of Chizé". On desktop the section is now split: the partner groups are on the left, and the title, intro and eLTER note stay pinned on the right (the eLTER note is a small aside on a soft sand panel, so "Partners" is the only eyebrow in that column). On mobile the title still comes first. Every partner is a white card of equal size with no shadow, including clean text cards for partners without a logo. The section is about 300px shorter.
+- **Funding & acknowledgements:** two tiers. The Agroecology Partnership and EU logos come first, slightly larger. Below a "National funders" label, ANR, RCN, FCT, UEFISCDI, SAS and AEI sit in a compact grid (three per row on desktop, two on mobile), in the same order as the funding statement. Each logo links to its funder. Logo heights are balanced optically, so square marks like the SAS seal are taller than wide wordmarks like ANR and RCN. The funding statement sits below, verbatim.
+- **Newsletter banner:** a full-width sprout-green band between the funding row and the dark footer, with "Subscribe for project updates." on the left and, on the right, an email field with the Subscribe button inset inside it, plus a consent line. On mobile the text and the form stack. Until a Mailchimp form URL is set, submitting does nothing.
+- **Footer:** email, social links, Privacy Policy and Cookie Policy are hidden until real values exist. The language switcher is gone.
+- **Buttons:** every button on the site now shows the pointer cursor on hover. Tailwind v4 had dropped it, so Subscribe, the mobile menu toggle and Back to top all showed the arrow. Disabled buttons keep the arrow.
+- **Copy:** "Advisory Council for New Generation Farmers", "Living Lab" in place of AELL, "structural barriers (or lock-ins)" and "transdisciplinary research".
+- **Accessibility:** the two barrier photos now have alt text. Every other image was audited, and the Living Lab, Challenge and Romania descriptions were rewritten to match what the photos show.
+- **Interface-feel review:** quick, Approve, on People, For farmers and the funding row. Fixed during the review: the For farmers heading now aligns with the top of the body text, and funding logos are served at a resolution that stays sharp.
+
+**Decisions**
+- Motion exception, approved by Miguel: the People roll-up hover goes against the "no custom animation on list hovers" rule. It was kept short, interruptible, CSS-only and disabled under reduced motion. With the Approach stack removed, the page no longer uses its scroll-linked signature moment.
+- The landing page launches in English only. The full website will add Spanish, French, Romanian and Slovak later. Portuguese is removed (messages, `/pt` route, language switcher). `next-intl` and the `[locale]` route stay so new locales can be added. The project rules and README are updated to match.
+- National funder logos were taken from each funder's official brand page. RCN uses its "Funded by the Research Council of Norway" mark, as its guide asks of funded projects. ANR uses the short "anr" mark that its charter reserves for funded projects. SAS uses the English seal in its default grey.
+- The Advisory Council sentence reads "…an Advisory Council for New Generation Farmers gives these farmers a formal voice…" to avoid repeating "new generation farmers" twice in a row.
+- The new photos have new file names, so any cached copies of the old Slovakia and France photos are not served.
+- The newsletter will post directly to Mailchimp's form URL, so there's no backend and no new dependency. The `info@empowerall.eu` mailbox details from IT were not used: forwarding signups to a mailbox gives no opt-in, unsubscribe or consent record.
+
+**Needs attention**
+- Doñana photo from the kick-off meeting (Silvia, next week). The Spain card uses the field-trials photo until then.
+- Newsletter: once the Mailchimp account exists, put its embedded-form URL in `site.newsletter.action` and add Mailchimp's anti-spam hidden field. This must be done before launch, or the Subscribe button does nothing.
+- Newsletter copy is a draft and needs Silvia's review (`newsletter.*`). A form that collects emails also needs a privacy notice under GDPR, so the Privacy Policy should exist before the form goes live.
+- The `info@` mailbox password was shared in a screenshot. Ask IT to change it.
+- Silvia to confirm the funder logo versions above.
+- Hidden until supplied: project email, social media URLs, privacy and cookie pages.
+- The Plaine et Val de Sèvre photo is only 800px wide. That is fine for the small map card, but a larger original would be better.
+- Living Lab descriptions are still empty.
+- Not verified: Lighthouse on a production host; reduced motion in the Animations panel.
+
+**Technical notes**
+- No new dependencies.
+- Tokens: `--size-people-icon` (4.5rem); funding logo heights `--size-funding-logo-xl/lg/md/sm` (5.5 / 4.5 / 3.75 / 3rem) replace `--size-funding-logo`. Each funder's size is set in `src/content/funding.ts`.
+- New `Input` UI primitive (pill, focus ring, invalid state after interaction).
+- Messages: added `newsletter.*`, `farmers.*`, `footer.funders.*`, `footer.nationalFunders`, `footer.fundingStatement`, `needs.items.knowledge.imageAlt`, `needs.items.voice.imageAlt`. Removed `languages.*`, `common.language`, `common.currentLanguage`, `footer.emailPlaceholder`, `footer.socialPending`, `footer.legalPending`, `footer.euEmblemAlt`, `footer.agroecologyAlt`. Changed `approach.indexLabel` to "{current}/{total}". 151 keys.
+- Removed the `ScrollStack` motion component, which is no longer used.
+- Fixed: the `--duration-*` tokens never reached Tailwind, which reads `--transition-duration-*`, so `duration-slow` and similar classes silently fell back to 150ms. Aliases now connect them. As a result, the header's hide/show and colour change now run at the intended 300ms.
+- Tokens: new `--ease-spring` (a damped spring sampled into CSS `linear()`, about 12% overshoot) and `--duration-spring` (900ms).
+- `messages/pt-PT.json` and `LanguageSwitcher` deleted. `check:i18n` now compares any `messages/*.json` against `en.json`.
+
+**Checks**
+typecheck pass · lint pass · i18n pass (151 keys) · build pass · checked at 1580 and 390 in en (key facts read once, Living Labs order on mobile, People icons, For farmers, newsletter banner, funding row, no horizontal overflow)
+
 ### 2026-10-28
 
 **Summary**

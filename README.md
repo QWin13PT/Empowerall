@@ -15,30 +15,24 @@ This repository is the public landing page for that project.
 
 ## The site
 
-A single bilingual page: English at `/`, Portuguese at `/pt`. Day-by-day work is recorded in [CHANGELOG.md](CHANGELOG.md).
+A single page, in English only at launch. The full website will later add Spanish, French, Romanian and Slovak; `next-intl` and the `[locale]` route segment stay in place for that. Day-by-day work is recorded in [CHANGELOG.md](CHANGELOG.md).
 
 The page, in order:
 
-- **Hero** — full-screen consortium photograph, headline, and key facts
-- **About** — the challenge for new generation farmers, with a supporting photograph and a facts row
-- **What needs to change?** — Access, Knowledge, Networks, Voice
-- **Approach** — Listen, Connect, Co-create, Learn & scale
-- **Living Labs** — dotted map of Europe with the four labs and their LTSER Platform names
-- **Long-term Observation** — how the labs connect to eLTER monitoring (soil, biodiversity, water, land use, farming practices)
-- **People** — the actors the project is built with
-- **Partners** — title, intro, and a logo strip of partners that already have a mark
-
-The header is transparent over the hero, hides on scroll down, and returns solid on scroll up. A language switcher sits in the header and footer. The footer carries the wordmark, tagline, and navigation.
-
-Around the page: design tokens in Tailwind v4, per-locale metadata, sitemap and robots.
+- **Hero** — full-screen photograph, headline, and key facts
+- **Challenge** and **What is needed for change?** — lock-ins, then Access, Knowledge, Networks, Voice
+- **Approach** — Listen, Connect, Explore, Co-create, Learn & scale, Inform
+- **Living Labs & long-term research** — dotted map of Europe with the four labs and their LTSER Platforms
+- **People at the centre** — the actors the project is built with, each with its icon
+- **For farmers** — teaser for the farmers' space on the full website
+- **Partners** — grouped logo grids
+- **Footer** — funding logos and statement, navigation, wordmark
 
 ## Still open
 
-- Portuguese copy is a machine draft in impersonal European Portuguese and needs native review.
-- Living Lab descriptions are empty.
-- Missing logos: INGENIO (CSIC-UPV), CEBC / INRAE, GODS, SAS DLR, AGROSMART CLUSTER. Missing a Spain Living Lab photo. About currently uses the France aerial.
-- Placeholders still to replace: public URL, contact email, social links, privacy and cookie pages, EU emblem, and the funding statement.
-- Held for the kick-off meeting: lock-ins framing, method wording, and merging Living Labs with Long-term Observation. A discussion sketch lives at [`docs/kom/option-a.html`](docs/kom/option-a.html) and is not on the site.
+- Living Lab descriptions are empty. The Spain card uses a stand-in photo until the Doñana photo arrives.
+- Hidden until real values exist in `src/config/site.ts`: contact email, social links, privacy and cookie pages.
+- Newsletter signup (Mailchimp) waits for the account.
 
 ## Stack
 
@@ -60,7 +54,7 @@ npm run generate:map
 
 ## Where things live
 
-- `messages/` — all user-visible copy (`en.json` is the source of truth; `pt-PT.json` must match its keys)
+- `messages/` — all user-visible copy (`en.json` is the source of truth; any other locale file must match its keys)
 - `src/app/[locale]/` — the page, layout, and not-found
 - `src/components/sections/` — one folder per section
 - `src/config/site.ts` — site name, nav, locales, and placeholders for URL, email, and legal links

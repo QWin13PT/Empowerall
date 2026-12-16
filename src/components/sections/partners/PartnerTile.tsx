@@ -21,7 +21,7 @@ function encodePublicPath(src: string) {
 }
 
 const tileClassName =
-  "flex min-h-partner-tile min-w-0 flex-col items-center justify-center gap-3 rounded-xl bg-surface p-4";
+  "flex h-full min-h-partner-tile min-w-0 flex-col items-center justify-center gap-3 rounded-xl bg-surface p-5";
 
 export function PartnerTile({ name, href, logos }: PartnerTileProps) {
   const showName = logos.length !== 1;
@@ -62,7 +62,7 @@ export function PartnerTile({ name, href, logos }: PartnerTileProps) {
       target="_blank"
       className={cn(
         tileClassName,
-        "duration-fast active:scale-press transition-[opacity,transform] ease-out hover:opacity-80",
+        "duration-fast active:scale-press transition-transform ease-out",
       )}
     >
       {content}

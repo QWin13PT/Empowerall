@@ -33,6 +33,7 @@ export async function Needs() {
               body={t(item.bodyKey)}
               surface={item.surface}
               src={"image" in item ? item.image : undefined}
+              alt={"imageAltKey" in item ? t(item.imageAltKey) : undefined}
             />
           ))}
         </Reveal>

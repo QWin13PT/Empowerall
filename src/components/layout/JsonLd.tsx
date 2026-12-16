@@ -7,14 +7,13 @@ type JsonLdProps = {
 };
 
 export function JsonLd({ locale, description }: JsonLdProps) {
-  const language = locale === "pt-PT" ? "pt-PT" : "en";
   const data = {
     "@context": "https://schema.org",
     "@type": "ResearchProject",
     name: site.name,
-    url: locale === "pt-PT" ? `${site.url}/pt` : site.url,
+    url: site.url,
     description,
-    inLanguage: language,
+    inLanguage: locale,
     startDate: "2026-02",
     endDate: "2029-01",
     founder: {

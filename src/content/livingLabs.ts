@@ -6,6 +6,24 @@ export type LabPlacement =
 
 export const livingLabs = [
   {
+    id: "spain" satisfies LabId,
+    countryKey: "livingLabs.labs.spain.country",
+    platformKey: "livingLabs.labs.spain.platform",
+    descriptionKey: "livingLabs.labs.spain.description",
+    imageAltKey: "livingLabs.labs.spain.imageAlt",
+    image: media.livingLabs.spain,
+    placement: "bottom-end" satisfies LabPlacement,
+  },
+  {
+    id: "france" satisfies LabId,
+    countryKey: "livingLabs.labs.france.country",
+    platformKey: "livingLabs.labs.france.platform",
+    descriptionKey: "livingLabs.labs.france.description",
+    imageAltKey: "livingLabs.labs.france.imageAlt",
+    image: media.livingLabs.france,
+    placement: "top-start" satisfies LabPlacement,
+  },
+  {
     id: "romania" satisfies LabId,
     countryKey: "livingLabs.labs.romania.country",
     platformKey: "livingLabs.labs.romania.platform",
@@ -22,23 +40,5 @@ export const livingLabs = [
     imageAltKey: "livingLabs.labs.slovakia.imageAlt",
     image: media.livingLabs.slovakia,
     placement: "top-end" satisfies LabPlacement,
-  },
-  {
-    id: "france" satisfies LabId,
-    countryKey: "livingLabs.labs.france.country",
-    platformKey: "livingLabs.labs.france.platform",
-    descriptionKey: "livingLabs.labs.france.description",
-    imageAltKey: "livingLabs.labs.france.imageAlt",
-    image: media.livingLabs.france,
-    placement: "top-start" satisfies LabPlacement,
-  },
-  {
-    id: "spain" satisfies LabId,
-    countryKey: "livingLabs.labs.spain.country",
-    platformKey: "livingLabs.labs.spain.platform",
-    descriptionKey: "livingLabs.labs.spain.description",
-    imageAltKey: "livingLabs.labs.spain.imageAlt",
-    image: media.livingLabs.spain,
-    placement: "bottom-end" satisfies LabPlacement,
   },
 ] as const;

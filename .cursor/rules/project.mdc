@@ -17,8 +17,8 @@ alwaysApply: true
 
 ```
 messages/
-  en.json                 # source of truth
-  pt-PT.json              # must mirror en.json keys exactly
+  en.json                 # source of truth (the only locale at launch)
+  {locale}.json           # future locales; must mirror en.json keys exactly
 src/
   app/
     [locale]/
@@ -26,7 +26,7 @@ src/
       page.tsx            # composes sections only; no markup logic
       not-found.tsx
     globals.css           # tailwind import, @theme tokens, base layer
-    sitemap.ts            # includes per-locale alternates
+    sitemap.ts            # includes per-locale alternates once there is more than one locale
     robots.ts
   i18n/
     routing.ts            # locales, defaultLocale, localePrefix
@@ -37,7 +37,7 @@ src/
     ui/                   # primitives: Button, Badge, Card, Heading, Text, Container, Icon,
                           # Eyebrow, DisplayHeading, SectionIndex, ImageCard, AvatarStack,
                           # Accordion, Carousel, VideoBackground...
-    layout/               # Header, Footer, Nav, Section, LanguageSwitcher
+    layout/               # Header, Footer, Nav, Section (LanguageSwitcher once there are 2+ locales)
     sections/             # Hero, Features, Pricing, FAQ, CTA... (one folder per section)
     motion/               # Reveal, Stagger, IconSwap, CountUp, Marquee, ScrollStack,
                           # presets, MotionProvider
@@ -74,7 +74,7 @@ Rules:
 - Dark mode (if in the design) is done by redefining semantic tokens under a `.dark` or `[data-theme]` selector. Components must not contain `dark:` overrides for colors. (The one exception is the image outline in section 7, which is defined as a semantic token so it also needs no override.)
 - Tokens to define at minimum: colors, font families, type scale (size + line-height + tracking), spacing/section rhythm, container widths, radii, shadows (layered, see section 7), z-index scale, breakpoints, motion durations, easings, springs, stagger delay, press scale, minimum hit area.
 - Forbidden in components: arbitrary values like `text-[17px]`, `bg-[#1a1a1a]`, `mt-[37px]`, raw hex/rgb/hsl, magic z-index numbers. If a needed value is not a token, add the token first.
-- Fonts via `next/font` with `display: swap`, exposed as CSS variables mapped to the theme. Confirm the font subset includes Portuguese glyphs (ã, õ, ç, á, é, í, ó, ú, â, ê, ô, à).
+- Fonts via `next/font` with `display: swap`, exposed as CSS variables mapped to the theme. Confirm the font subset covers every planned locale, including Spanish, French, Romanian and Slovak diacritics (ñ, ç, é, ă, â, î, ș, ț, č, š, ž, ľ, ô) and the partner names on the page (Brăila, Doñana, Sèvre).
 
 ## 4. Components
 
@@ -94,29 +94,27 @@ Rules:
 
 **Setup**
 - Library: `next-intl`, App Router integration, `[locale]` segment.
-- Locales: `["en", "pt-PT"]`, `defaultLocale: "en"`. Use `localePrefix: "as-needed"` (English at `/`, Portuguese under its prefix) unless we agree otherwise in Phase 0.
+- Locales: the landing page launches in English only: `["en"]`, `defaultLocale: "en"`, `localePrefix: "as-needed"` (English at `/`). The full website will add Spanish, French, Romanian and Slovak (machine translation reviewed by the partners). Keep the `[locale]` segment and every string in messages so those locales can be added without refactoring.
 - `setRequestLocale(locale)` in every layout and page, plus `generateStaticParams`, so pages stay statically rendered.
 - `<html lang={locale}>` set in the locale layout. Validate the incoming locale and call `notFound()` for unknown ones.
 
 **Messages**
 - All user-visible text lives in `messages/{locale}.json`. No literal strings in JSX, `aria-label`, `alt`, `title`, placeholders, or metadata.
 - Structure keys by section, semantic not text-derived: `hero.title`, `pricing.plans.pro.cta`. Never `hero.buildFasterToday`.
-- `en.json` is the source of truth. Augment next-intl types so keys and rich-text tags are type-checked. `pt-PT.json` must match its shape exactly. Add a `check:i18n` script that fails when keys are missing or extra, and include it in `check`.
+- `en.json` is the source of truth. Augment next-intl types so keys and rich-text tags are type-checked. Every other locale file must match its shape exactly. The `check:i18n` script compares every `messages/*.json` against `en.json`, fails when keys are missing or extra, and is included in `check`.
 - Never concatenate translated fragments to build a sentence. Use ICU placeholders (`{name}`), ICU plurals, and `t.rich()` for inline links and emphasis. Word order differs between languages.
 - Server Components use `getTranslations`. Client Components use `useTranslations` and only receive the messages namespace they need through the provider.
 - Numbers, dates, and currencies go through `useFormatter` / `getFormatter`, never hand-formatted.
 
-**Portuguese (Portugal) rules**
-- Use European Portuguese vocabulary and spelling: *ecrã* (not tela), *utilizador* (not usuário), *telemóvel* (not celular), *ficheiro* (not arquivo), *equipa* (not equipe), *registar/registo*, *subscrição*, *contacto*. Use the "tu"/"você"/impersonal register decided in Phase 0 consistently.
-- If final `pt-PT` copy exists in `/docs/copy`, use it verbatim. If not, draft it, and list every drafted key under **Known issues** in the changelog as "needs native review". Never present a machine draft as final.
-- Portuguese runs roughly 15 to 30 percent longer than English. No fixed widths or heights on text containers, no truncation to hide overflow. Test every section in both languages.
+**Future locales**
+- When a locale is added, use partner-reviewed copy if it exists. Otherwise list every machine-drafted key under **Needs attention** in the changelog as "needs native review". Never present a machine draft as final.
+- Translations run up to 30 percent longer than English. No fixed widths or heights on text containers, no truncation to hide overflow. Once there are several locales, test every section in each of them.
 
 **Routing, SEO, and switching**
 - Locale detection in `proxy.ts` (`middleware.ts` before Next.js 16) via `next-intl`, with the preference persisted in its cookie.
-- `generateMetadata` per locale: translated title, description, Open Graph, Twitter, `og:locale` (`en_US`, `pt_PT`).
-- `alternates.languages` with `hreflang` for `en`, `pt-PT`, and `x-default` (pointing to English), plus a self-referencing canonical per locale.
-- `sitemap.ts` lists every locale URL with its alternates. JSON-LD uses `inLanguage`.
-- `LanguageSwitcher` in the header and footer: shows language names in their own language (`English`, `Português`), never flags, since flags represent countries, not languages. Each option has the correct `lang` and `hreflang`, keeps the current path and hash, is keyboard accessible, and announces the current language.
+- `generateMetadata` per locale: translated title, description, Open Graph, Twitter, `og:locale` (`en_US` at launch).
+- Self-referencing canonical per locale. Once there are 2+ locales: `alternates.languages` with `hreflang` for each locale plus `x-default` (pointing to English), and `sitemap.ts` lists every locale URL with its alternates. JSON-LD uses `inLanguage`.
+- Once there are 2+ locales, a `LanguageSwitcher` in the header and footer: shows language names in their own language, never flags, since flags represent countries, not languages. Each option has the correct `lang` and `hreflang`, keeps the current path and hash, is keyboard accessible, and announces the current language.
 - Use logical Tailwind properties (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`) instead of left/right where direction could matter, to keep future RTL languages possible.
 
 **Non-translatable content**
@@ -148,7 +146,7 @@ Source: https://github.com/jakubkrehel/make-interfaces-feel-better. If the skill
 
 **Typography**
 - `-webkit-font-smoothing: antialiased` on the root (`antialiased` in Tailwind).
-- `text-wrap: balance` on headings, `text-wrap: pretty` on body text. Verify in both languages.
+- `text-wrap: balance` on headings, `text-wrap: pretty` on body text. Verify in every active locale.
 - `font-variant-numeric: tabular-nums` (`tabular-nums`) on any number that updates or aligns in columns (counters, prices, stats, timers).
 
 **Animations**
@@ -263,7 +261,7 @@ Source: https://github.com/jakubkrehel/make-interfaces-feel-better. If the skill
 
 **Pattern to component mapping and constraints**
 
-- `Eyebrow`, `DisplayHeading`, `SectionIndex`: display sizes come from fluid `clamp()` type tokens. Headings use `text-wrap: balance`, and `hyphens: auto` (which needs the correct `lang`) so long Portuguese words do not overflow at large sizes. Test every display heading in both languages at 320px and 1920px. The index and any bracketed hint (e.g. "[ Keep Scrolling ]") are translated strings, and the bracket style is CSS or a fixed component detail, not part of the message.
+- `Eyebrow`, `DisplayHeading`, `SectionIndex`: display sizes come from fluid `clamp()` type tokens. Headings use `text-wrap: balance`, and `hyphens: auto` (which needs the correct `lang`) so long words do not overflow at large sizes. Test every display heading in every active locale at 320px and 1920px. The index and any bracketed hint (e.g. "[ Keep Scrolling ]") are translated strings, and the bracket style is CSS or a fixed component detail, not part of the message.
 - `CountUp` (stats): animates once when it enters view. Final value is in the DOM as real text and readable by assistive tech. Uses `tabular-nums` so digits do not shift. Values and suffixes (`K+`, `%`, `B`) are formatted with the locale formatter. Shows the final value immediately under reduced motion. No layout shift while counting.
 - `Marquee` (logos, ticker): CSS-driven `transform` loop. The duplicated track is `aria-hidden`. Pauses on hover and focus, and is static under reduced motion. Logos have accessible names. Do not put essential information only inside a moving element.
 - `ScrollStack` (sticky stacked services or benefits): built on native `position: sticky` with Motion `useScroll` and `useTransform` driving `transform` and `opacity` only. Never hijack or lock native scrolling. Content is fully readable and correctly ordered without JS, on mobile, and under reduced motion, where it collapses to a normal vertical list. The counter is derived from scroll state. At most one scroll-linked signature moment per page unless approved in Phase 0.

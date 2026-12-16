@@ -52,25 +52,18 @@ export async function generateMetadata({
   }
   const locale = raw as Locale;
   const t = await getTranslations({ locale, namespace: "meta" });
-  const path = locale === "pt-PT" ? "/pt" : "";
-  const canonical = `${site.url}${path}`;
 
   return {
     metadataBase: new URL(site.url),
     title: t("title"),
     description: t("description"),
     alternates: {
-      canonical,
-      languages: {
-        en: site.url,
-        "pt-PT": `${site.url}/pt`,
-        "x-default": site.url,
-      },
+      canonical: site.url,
     },
     openGraph: {
       title: t("ogTitle"),
       description: t("ogDescription"),
-      url: canonical,
+      url: site.url,
       siteName: site.name,
       locale: localeOpenGraph[locale],
       type: "website",
@@ -100,7 +93,7 @@ export default async function LocaleLayout({
 
   return (
     <html
-      lang={locale === "pt-PT" ? "pt-PT" : "en"}
+      lang={locale}
       className={`${sora.variable} ${inter.variable} ${fraunces.variable} h-full`}
       suppressHydrationWarning
     >

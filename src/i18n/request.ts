@@ -1,11 +1,10 @@
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
-import { routing } from "./routing";
+import { routing, type Locale } from "./routing";
 
 const messageLoaders = {
   en: () => import("../../messages/en.json"),
-  "pt-PT": () => import("../../messages/pt-PT.json"),
-} as const;
+} as const satisfies Record<Locale, unknown>;
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;

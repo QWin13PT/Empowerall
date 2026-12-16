@@ -50,11 +50,12 @@ export function CountUp({ value, formatted, className }: CountUpProps) {
     reduced || !inView || finished ? formatted : String(frameValue);
 
   return (
-    <span ref={ref} className={cn("tabular-nums", className)}>
-      <span className="sr-only">{formatted}</span>
-      <span aria-hidden="true" suppressHydrationWarning>
-        {display}
-      </span>
+    <span
+      ref={ref}
+      className={cn("tabular-nums", className)}
+      suppressHydrationWarning
+    >
+      {display}
     </span>
   );
 }

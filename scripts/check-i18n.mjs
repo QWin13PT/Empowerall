@@ -1,9 +1,11 @@
+import { readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const messagesDir = resolve(root, "messages");
 
 function flatten(value, prefix = "") {
   /** @type {string[]} */
@@ -21,25 +23,34 @@ function flatten(value, prefix = "") {
   return keys;
 }
 
-const en = require(resolve(root, "messages/en.json"));
-const pt = require(resolve(root, "messages/pt-PT.json"));
+const enKeys = new Set(flatten(require(resolve(messagesDir, "en.json"))));
+const others = readdirSync(messagesDir).filter(
+  (file) => file.endsWith(".json") && file !== "en.json",
+);
 
-const enKeys = new Set(flatten(en));
-const ptKeys = new Set(flatten(pt));
+let failed = false;
 
-const missingInPt = [...enKeys].filter((key) => !ptKeys.has(key));
-const extraInPt = [...ptKeys].filter((key) => !enKeys.has(key));
+for (const file of others) {
+  const keys = new Set(flatten(require(resolve(messagesDir, file))));
+  const missing = [...enKeys].filter((key) => !keys.has(key));
+  const extra = [...keys].filter((key) => !enKeys.has(key));
 
-if (missingInPt.length > 0 || extraInPt.length > 0) {
-  if (missingInPt.length > 0) {
-    console.error("Missing in pt-PT.json:");
-    for (const key of missingInPt) console.error(`  - ${key}`);
+  if (missing.length > 0) {
+    failed = true;
+    console.error(`Missing in ${file}:`);
+    for (const key of missing) console.error(`  - ${key}`);
   }
-  if (extraInPt.length > 0) {
-    console.error("Extra in pt-PT.json:");
-    for (const key of extraInPt) console.error(`  - ${key}`);
+  if (extra.length > 0) {
+    failed = true;
+    console.error(`Extra in ${file}:`);
+    for (const key of extra) console.error(`  - ${key}`);
   }
+}
+
+if (failed) {
   process.exit(1);
 }
 
-console.log(`i18n check passed (${enKeys.size} keys).`);
+console.log(
+  `i18n check passed (${enKeys.size} keys, ${others.length} other locale file(s)).`,
+);

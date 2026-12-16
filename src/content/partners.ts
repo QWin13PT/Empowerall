@@ -65,7 +65,7 @@ export const partners: readonly {
     id: "arvore",
     group: "beneficiary",
     nameKey: "partners.items.arvore",
-    href: "",
+    href: "https://www.arvore.pt/",
     logos: [{ src: "/images/partners/arvore.png", width: 926, height: 214 }],
   },
   {
@@ -85,7 +85,7 @@ export const partners: readonly {
     id: "bucharest",
     group: "beneficiary",
     nameKey: "partners.items.bucharest",
-    href: "https://rcses.unibuc.ro/",
+    href: "https://unibuc.ro/?lang=en",
     logos: [
       {
         src: "/images/partners/university-of-bucharest.png",
@@ -112,13 +112,7 @@ export const partners: readonly {
     group: "beneficiary",
     nameKey: "partners.items.ile",
     href: "http://www.uke.sav.sk",
-    logos: [
-      {
-        src: "/images/partners/institute-of-landscape-ecology.png",
-        width: 528,
-        height: 216,
-      },
-    ],
+    logos: [{ src: "/images/partners/ile-sas.jpg", width: 512, height: 482 }],
   },
   {
     id: "gods",
@@ -138,7 +132,7 @@ export const partners: readonly {
     id: "donana",
     group: "associated",
     nameKey: "partners.items.donana",
-    href: "",
+    href: "https://puertadedonana.org/",
     logos: [
       {
         src: "/images/partners/asociación-de-agricultores-puerta-de-doñana.png",

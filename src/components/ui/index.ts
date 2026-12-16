@@ -7,6 +7,7 @@ export { Eyebrow } from "./Eyebrow";
 export { Heading } from "./Heading";
 export { Icon } from "./Icon";
 export { ImageCard } from "./ImageCard";
+export { Input } from "./Input";
 export { Logo } from "./Logo";
 export { SectionIndex } from "./SectionIndex";
 export { SkipLink } from "./SkipLink";

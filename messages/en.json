@@ -10,17 +10,7 @@
     "logoAlt": "EMPOWERALL",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "mainNav": "Main",
-    "language": "Language",
-    "currentLanguage": "Current language: {language}"
-  },
-  "languages": {
-    "en": "English",
-    "pt-PT": "Português",
-    "short": {
-      "en": "EN",
-      "pt-PT": "PT"
-    }
+    "mainNav": "Main"
   },
   "nav": {
     "about": "About",
@@ -59,9 +49,9 @@
   "challenge": {
     "eyebrow": "The Challenge",
     "title": "New generation farmers can drive change. But they cannot do it alone.",
-    "paragraph1": "Agrifood systems are shaped by structural barriers — or lock-ins — that can keep them on unsustainable paths and make change difficult. For new generation farmers, especially the young, these lock-ins include limited access to land and resources, gaps in knowledge, weak connections across the system, and limited participation in decision-making.",
+    "paragraph1": "Agrifood systems are shaped by structural barriers (or lock-ins) that can keep them on unsustainable paths and make change difficult. For new generation farmers, especially the young, these lock-ins include limited access to land and resources, gaps in knowledge, weak connections across the system, and limited participation in decision-making.",
     "paragraph2": "EMPOWERALL works to understand and address these barriers, creating better conditions for new generation farmers to take an active role in agroecological transitions.",
-    "visualAlt": "Aerial view of agricultural field trials."
+    "visualAlt": "Aerial view of a group of people walking between cereal field trials."
   },
   "needs": {
     "eyebrow": "The barriers",
@@ -73,7 +63,8 @@
       },
       "knowledge": {
         "title": "Knowledge",
-        "body": "Place-based research, local experience and shared learning."
+        "body": "Place-based research, local experience and shared learning.",
+        "imageAlt": "Grain silo of the agricultural research station in Brăila, Romania, seen from above among fields."
       },
       "networks": {
         "title": "Networks",
@@ -81,7 +72,8 @@
       },
       "voice": {
         "title": "Voice",
-        "body": "Stronger roles of new generation farmers in decision-making, governance and policy."
+        "body": "Stronger roles of new generation farmers in decision-making, governance and policy.",
+        "imageAlt": "Open grassland with hay bales near Trnava, Slovakia."
       }
     }
   },
@@ -89,7 +81,7 @@
     "eyebrow": "Our Approach",
     "title": "From knowledge to action, together.",
     "intro": "EMPOWERALL combines scientific and local knowledge with systems and futures thinking to understand complex challenges, explore possible futures and co-create practical pathways for change.",
-    "indexLabel": "{current} of {total}",
+    "indexLabel": "{current}/{total}",
     "steps": {
       "listen": {
         "title": "Listen",
@@ -120,35 +112,35 @@
   "livingLabs": {
     "eyebrow": "Living Labs & long-term research",
     "title": "Four places with a long memory.",
-    "intro": "EMPOWERALL develops four Agroecology Living Labs (AELL) in Spain, France, Romania and Slovakia. Each Living Lab is embedded within a Long-Term Socio-Ecological Research (LTSER) Platform of eLTER RI, connecting local experimentation with established research, monitoring and knowledge of each territory.",
-    "research": "The Living Labs bring new generation farmers, researchers, advisors, communities and other local actors together to understand challenges, explore possible futures and co-create agroecological solutions. The LTSER Platforms provide long-term socio-ecological observation, transdisciplinarity and networks of local actors needed to follow change, understand context and build stronger evidence over time.",
-    "advisoryCouncil": "At the core of each AELL, an Advisory Council gives new generation farmers a formal voice in its governance.",
-    "tagline": "Four AELLs. Four LTSER Platforms. One connected learning network.",
-    "mapLabel": "Dotted map of Europe highlighting the Living Labs in Romania, Slovakia, France and Spain.",
+    "intro": "EMPOWERALL develops four Agroecology Living Labs in Spain, France, Romania and Slovakia. Each Living Lab is embedded within a Long-Term Socio-Ecological Research (LTSER) Platform of eLTER RI, connecting local experimentation with established research, monitoring and knowledge of each territory.",
+    "research": "The Living Labs bring new generation farmers, researchers, advisors, communities and other local actors together to understand challenges, explore possible futures and co-create agroecological solutions. The LTSER Platforms provide long-term socio-ecological observation, transdisciplinary research and networks of local actors needed to follow change, understand context and build stronger evidence over time.",
+    "advisoryCouncil": "At the core of each Living Lab, an Advisory Council for New Generation Farmers gives these farmers a formal voice in its governance.",
+    "tagline": "Four Living Labs. Four LTSER Platforms. One connected learning network.",
+    "mapLabel": "Dotted map of Europe highlighting the Living Labs in Spain, France, Romania and Slovakia.",
     "labs": {
-      "romania": {
-        "country": "Romania",
-        "platform": "Brăila Islands",
+      "spain": {
+        "country": "Spain",
+        "platform": "Doñana",
         "description": "",
-        "imageAlt": "Agricultural research station in Brăila, Romania."
-      },
-      "slovakia": {
-        "country": "Slovakia",
-        "platform": "Trnava",
-        "description": "",
-        "imageAlt": "Researchers visiting crop trial plots."
+        "imageAlt": "Aerial view of visitors touring cereal trial plots."
       },
       "france": {
         "country": "France",
         "platform": "Zone Atelier Plaine et Val de Sèvre",
         "description": "",
-        "imageAlt": "Aerial view of agricultural field trials."
+        "imageAlt": "Flowering rapeseed fields and a farm track in the Plaine et Val de Sèvre, France."
       },
-      "spain": {
-        "country": "Spain",
-        "platform": "Doñana",
+      "romania": {
+        "country": "Romania",
+        "platform": "Brăila Islands",
         "description": "",
-        "imageAlt": "Aerial view of agricultural field trials."
+        "imageAlt": "Grain silo of the agricultural research station in Brăila, Romania, surrounded by fields."
+      },
+      "slovakia": {
+        "country": "Slovakia",
+        "platform": "Trnava",
+        "description": "",
+        "imageAlt": "Open grassland with hay bales near Trnava, Slovakia."
       }
     }
   },
@@ -167,6 +159,11 @@
       "consumers": "Consumers"
     }
   },
+  "farmers": {
+    "title": "For farmers",
+    "body": "The full EMPOWERALL website will include a dedicated space for farmers, with inspiration, good practice examples and innovative solutions from across the project.",
+    "comingSoon": "Coming in January 2027"
+  },
   "partners": {
     "eyebrow": "Partners",
     "title": "A European network working across disciplines and territories.",
@@ -183,7 +180,7 @@
     "items": {
       "csic": "INGENIO (CSIC-UPV)",
       "nibio": "Norwegian Institute of Bioeconomy Research",
-      "cebc": "CNRS, Centre d’Études Biologiques de Chizé",
+      "cebc": "Centre of Biological Studies of Chizé",
       "arvore": "Árvore",
       "comillas": "Universidad Pontificia Comillas",
       "bucharest": "University of Bucharest",
@@ -196,24 +193,40 @@
       "ufz": "UFZ (eLTER RI)"
     }
   },
+  "newsletter": {
+    "eyebrow": "Newsletter",
+    "title": "Follow EMPOWERALL as it grows",
+    "body": "Subscribe for project updates.",
+    "emailLabel": "Email address",
+    "placeholder": "Your email address",
+    "submit": "Subscribe",
+    "consent": "By subscribing, you agree to receive EMPOWERALL updates by email. You can unsubscribe at any time."
+  },
   "footer": {
     "tagline": "Connecting people, knowledge and territories for agroecological transition.",
     "contact": "Contact us",
-    "emailPlaceholder": "Project email to be provided",
     "follow": "Follow EMPOWERALL",
     "social": {
       "linkedin": "LinkedIn",
       "facebook": "Facebook",
       "instagram": "Instagram"
     },
-    "socialPending": "Link to be provided",
     "acknowledgement": "Funding & acknowledgements",
-    "euEmblemAlt": "Funded by the European Union",
-    "agroecologyAlt": "Agroecology Partnership",
+    "nationalFunders": "National funders",
+    "funders": {
+      "agroecology": "European Partnership on Agroecology",
+      "eu": "Funded by the European Union",
+      "aei": "Agencia Estatal de Investigación (AEI, Spain)",
+      "rcn": "Funded by the Research Council of Norway",
+      "anr": "Agence Nationale de la Recherche (ANR, France)",
+      "fct": "Fundação para a Ciência e a Tecnologia (FCT, Portugal)",
+      "uefiscdi": "UEFISCDI, Executive Agency for Higher Education, Research, Development and Innovation Funding (Romania)",
+      "sas": "Slovak Academy of Sciences"
+    },
+    "fundingStatement": "EMPOWERALL is funded through the European Partnership on Agroecology (AGROECOLOGY) and by the Agence Nationale de la Recherche (ANR, France), the Research Council of Norway (RCN), the Fundação para a Ciência e a Tecnologia (FCT, Portugal), the Executive Agency for Higher Education, Research, Development and Innovation Funding (UEFISCDI, Romania), the Slovak Academy of Sciences (SAS) and the Agencia Estatal de Investigación (AEI, Spain). AGROECOLOGY is co-funded by the European Union.",
     "copyright": "© {start}–{end} EMPOWERALL",
     "privacy": "Privacy Policy",
     "cookies": "Cookie Policy",
-    "legalPending": "Page to be provided",
     "backToTop": "Back to top"
   },
   "notFound": {

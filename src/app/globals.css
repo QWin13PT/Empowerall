@@ -133,8 +133,16 @@
   --spacing-partner-logo: var(--size-partner-logo);
   --size-partner-tile: 7.5rem;
   --spacing-partner-tile: var(--size-partner-tile);
-  --size-funding-logo: 4.5rem;
-  --spacing-funding-logo: var(--size-funding-logo);
+  --size-funding-logo-xl: 5.5rem;
+  --spacing-funding-logo-xl: var(--size-funding-logo-xl);
+  --size-funding-logo-lg: 4.5rem;
+  --spacing-funding-logo-lg: var(--size-funding-logo-lg);
+  --size-funding-logo-md: 3.75rem;
+  --spacing-funding-logo-md: var(--size-funding-logo-md);
+  --size-funding-logo-sm: 3rem;
+  --spacing-funding-logo-sm: var(--size-funding-logo-sm);
+  --size-people-icon: 4.5rem;
+  --spacing-people-icon: var(--size-people-icon);
   --size-map-card: 10rem;
   --spacing-map-card: var(--size-map-card);
   --spacing-glass-card: 16rem;
@@ -180,11 +188,21 @@
 
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.2, 1);
+  /* Damped spring (damping ratio 0.55), sampled for CSS; overshoots about 12% and settles over --duration-spring. */
+  --ease-spring: linear(0, 0.030 2.5%, 0.108 5%, 0.218 7.5%, 0.346 10%, 0.479 12.5%, 0.610 15%, 0.730 17.5%, 0.837 20%, 0.926 22.5%, 0.998 25%, 1.052 27.5%, 1.090 30%, 1.113 32.5%, 1.125 35%, 1.126 37.5%, 1.120 40%, 1.108 42.5%, 1.093 45%, 1.077 47.5%, 1.060 50%, 1.044 52.5%, 1.029 55%, 1.016 57.5%, 1.006 60%, 0.997 62.5%, 0.991 65%, 0.987 67.5%, 0.985 70%, 0.984 75%, 0.987 80%, 0.991 85%, 0.995 90%, 0.998 95%, 1);
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 300ms;
   --duration-enter: 500ms;
   --duration-reveal: 700ms;
+  --duration-spring: 900ms;
+  /* Tailwind's duration-* utilities read --transition-duration-*. */
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
+  --transition-duration-enter: var(--duration-enter);
+  --transition-duration-reveal: var(--duration-reveal);
+  --transition-duration-spring: var(--duration-spring);
 
   --aspect-portrait: 3 / 4;
   --aspect-landscape: 4 / 3;
@@ -207,6 +225,11 @@
 
   body {
     @apply bg-bg font-body text-body text-text;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 
   h1,
