@@ -25,7 +25,7 @@
     "description": "EMPOWERALL brings new generation farmers, researchers, advisors, policymakers and local communities together in Agroecology Living Labs.",
     "distinctive": "Embedded in eLTER RI’s Long-Term Socio-Ecological Research Platforms, these Labs co-create pathways for agroecological change.",
     "cta": "Discover the project",
-    "visualAlt": "Researchers walking along agroecological field trial plots.",
+    "visualAlt": "Rows of young seedlings under hoop arches in a field at sunrise.",
     "facts": {
       "labs": {
         "unit": "Living Labs",
@@ -51,7 +51,7 @@
     "title": "New generation farmers can drive change. But they cannot do it alone.",
     "paragraph1": "Agrifood systems are shaped by structural barriers (or lock-ins) that can keep them on unsustainable paths and make change difficult. For new generation farmers, especially the young, these lock-ins include limited access to land and resources, gaps in knowledge, weak connections across the system, and limited participation in decision-making.",
     "paragraph2": "EMPOWERALL works to understand and address these barriers, creating better conditions for new generation farmers to take an active role in agroecological transitions.",
-    "visualAlt": "Aerial view of a group of people walking between cereal field trials."
+    "visualAlt": "A group of farmers talking together in a vegetable field."
   },
   "needs": {
     "eyebrow": "The barriers",
@@ -64,7 +64,7 @@
       "knowledge": {
         "title": "Knowledge",
         "body": "Place-based research, local experience and shared learning.",
-        "imageAlt": "Grain silo of the agricultural research station in Brăila, Romania, seen from above among fields."
+        "imageAlt": "A weathered “Parque Nacional” sign in dry grassland at sunset."
       },
       "networks": {
         "title": "Networks",
@@ -73,7 +73,7 @@
       "voice": {
         "title": "Voice",
         "body": "Stronger roles of new generation farmers in decision-making, governance and policy.",
-        "imageAlt": "Open grassland with hay bales near Trnava, Slovakia."
+        "imageAlt": "A farmer checking the olives on a tree in an olive grove."
       }
     }
   },
@@ -122,7 +122,7 @@
         "country": "Spain",
         "platform": "Doñana",
         "description": "",
-        "imageAlt": "Aerial view of visitors touring cereal trial plots."
+        "imageAlt": "Rows of young seedlings under hoop arches in a field in Spain at sunrise."
       },
       "france": {
         "country": "France",
@@ -200,7 +200,13 @@
     "emailLabel": "Email address",
     "placeholder": "Your email address",
     "submit": "Subscribe",
-    "consent": "By subscribing, you agree to receive EMPOWERALL updates by email. You can unsubscribe at any time."
+    "consent": "By subscribing, you agree to receive EMPOWERALL updates by email. You can unsubscribe at any time.",
+    "status": {
+      "success": "Almost there! Check your inbox and confirm your subscription.",
+      "already": "You're already subscribed. Thank you for following EMPOWERALL.",
+      "invalid": "Please enter a valid email address.",
+      "error": "Something went wrong. Please try again later."
+    }
   },
   "footer": {
     "tagline": "Connecting people, knowledge and territories for agroecological transition.",
@@ -212,7 +218,6 @@
       "instagram": "Instagram"
     },
     "acknowledgement": "Funding & acknowledgements",
-    "nationalFunders": "National funders",
     "funders": {
       "agroecology": "European Partnership on Agroecology",
       "eu": "Funded by the European Union",

@@ -1,8 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { Container, Eyebrow, Heading, Text } from "@/components/ui";
-import { site } from "@/config/site";
-
 export async function NewsletterBanner() {
   const t = await getTranslations("newsletter");
 
@@ -23,11 +21,16 @@ export async function NewsletterBanner() {
           <Text tone="muted">{t("body")}</Text>
         </div>
         <NewsletterForm
-          action={site.newsletter.action}
           emailLabel={t("emailLabel")}
           placeholder={t("placeholder")}
           submitLabel={t("submit")}
           consent={t("consent")}
+          messages={{
+            success: t("status.success"),
+            already: t("status.already"),
+            invalid: t("status.invalid"),
+            error: t("status.error"),
+          }}
         />
       </Container>
     </section>

@@ -5,33 +5,30 @@ import { funders } from "@/content/funding";
 
 export async function FundingAcknowledgement() {
   const t = await getTranslations();
-  const european = funders.filter((funder) => funder.tier === "european");
-  const national = funders.filter((funder) => funder.tier === "national");
+  const groups = [
+    funders.filter((funder) => funder.tier === "european"),
+    funders.filter((funder) => funder.tier === "national"),
+  ];
 
   return (
     <div className="bg-bg py-12 lg:py-16">
-      <Container width="wide" className="flex flex-col gap-10">
-        <div className="flex flex-col gap-6">
-          <Eyebrow>{t("footer.acknowledgement")}</Eyebrow>
-          <ul className="flex flex-wrap items-center gap-x-12 gap-y-6">
-            {european.map((funder) => (
-              <li key={funder.id}>
-                <FunderLink {...funder} alt={t(funder.altKey)} />
-              </li>
-            ))}
-          </ul>
+      <Container width="wide" className="flex flex-col gap-8">
+        <Eyebrow>{t("footer.acknowledgement")}</Eyebrow>
+        <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-8">
+          {groups.map((group) => (
+            <ul
+              key={group[0]?.tier}
+              className="flex flex-wrap items-center gap-x-8 gap-y-6"
+            >
+              {group.map((funder) => (
+                <li key={funder.id}>
+                  <FunderLink {...funder} alt={t(funder.altKey)} />
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
-        <div className="flex flex-col gap-6">
-          <Eyebrow>{t("footer.nationalFunders")}</Eyebrow>
-          <ul className="grid grid-cols-2 items-center gap-8 sm:grid-cols-3 lg:gap-x-12 xl:flex xl:justify-between">
-            {national.map((funder) => (
-              <li key={funder.id} className="flex min-w-0 items-center">
-                <FunderLink {...funder} alt={t(funder.altKey)} />
-              </li>
-            ))}
-          </ul>
-        </div>
-        <Text size="sm" tone="muted" className="max-w-content">
+        <Text size="xs" tone="subtle" className="max-w-content">
           {t("footer.fundingStatement")}
         </Text>
       </Container>

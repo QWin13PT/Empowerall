@@ -27,7 +27,7 @@ export async function Challenge() {
           </Reveal>
           <Reveal delay={0.1}>
             <ImageCard
-              src={media.about}
+              src={media.challenge}
               alt={t("challenge.visualAlt")}
               aspect="landscape"
               className="min-h-72"

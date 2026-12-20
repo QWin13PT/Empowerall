@@ -11,9 +11,6 @@ export const site = {
     facebook: "",
     instagram: "",
   },
-  newsletter: {
-    action: "",
-  },
   legal: {
     privacy: "",
     cookies: "",

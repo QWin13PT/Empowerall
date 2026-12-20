@@ -16,7 +16,7 @@ export const needs = [
     titleKey: "needs.items.knowledge.title",
     bodyKey: "needs.items.knowledge.body",
     surface: "photo" satisfies NeedSurface,
-    image: media.livingLabs.romania,
+    image: media.barriers.knowledge,
     imageAltKey: "needs.items.knowledge.imageAlt",
   },
   {
@@ -32,7 +32,7 @@ export const needs = [
     titleKey: "needs.items.voice.title",
     bodyKey: "needs.items.voice.body",
     surface: "photo" satisfies NeedSurface,
-    image: media.livingLabs.slovakia,
+    image: media.barriers.voice,
     imageAltKey: "needs.items.voice.imageAlt",
   },
 ] as const;

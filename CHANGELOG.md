@@ -4,6 +4,36 @@ All notable work on the EMPOWERALL landing page is recorded here, as one report 
 
 ## [Unreleased]
 
+### 2026-12-20
+
+**Summary**
+Applied Silvia's latest round. The missing photos are in, covering the hero, The Challenge, the Spain Living Lab and two of the Barriers cards. The funding logos now sit on a single row at one shared size, as in her reference. Every photo slot on the page now has a real image. The newsletter form is now wired to Mailchimp and only needs the account keys added in Vercel to go live.
+
+**Done**
+- **Newsletter:** subscribing now happens on the page through Mailchimp's API, so visitors stay on the site. They get a confirmation email (double opt-in) and see an in-page message: check your inbox, already subscribed, invalid email, or try again later. The button is disabled while sending, the typed email is kept after an error, and a hidden field turns away simple spam bots. Until the Mailchimp keys are set, every attempt shows "Something went wrong. Please try again later."
+- **Photos:** new hero (seedling rows under hoop arches at sunrise), also used for the Spain Living Lab. The Challenge shows farmers talking in a vegetable field. Barriers › Knowledge shows a "Parque Nacional" sign in dry grassland, and Barriers › Voice a farmer checking olives. Alt text was rewritten for all five.
+- **Funding & acknowledgements:** the "National funders" label is gone. All eight logos sit on one row at the same height: the Agroecology Partnership and the EU on the left, then, after a gap, AEI, ANR, the Research Council of Norway, FCT, UEFISCDI and SAS, in the order of Silvia's reference. On narrow screens they wrap. The funding statement below them is now smaller (12px) and lighter, reading as fine print while still meeting AA contrast.
+
+**Decisions**
+- The optical size balancing from 2026-12-16 is dropped in favour of one shared logo height, as Silvia asked.
+
+**Needs attention**
+- The new alt texts are written in English by us and need Silvia's review (`hero.visualAlt`, `challenge.visualAlt`, `needs.items.knowledge.imageAlt`, `needs.items.voice.imageAlt`, `livingLabs.labs.spain.imageAlt`). The Spain alt assumes the hero photo was taken in Spain, which Silvia implied by asking to reuse it there.
+- The hero photo is only 1672px wide, so it may look slightly soft on large screens. A larger export would help.
+- Silvia's reference shows the EU mark as "Co-funded by the European Union", but the page still uses "Funded by the European Union". It's worth confirming which wording applies; the funding statement says AGROECOLOGY is co-funded by the EU.
+- Newsletter go-live needs `MAILCHIMP_API_KEY` and `MAILCHIMP_AUDIENCE_ID` set in Vercel, domain authentication (SPF/DKIM) for empowerall.eu in Mailchimp, and the Privacy Policy. The four new status messages (`newsletter.status.*`) need Silvia's review.
+- Not verified: a real subscription against Mailchimp, since there are no keys yet. Only the no-keys path was tested.
+- The info@empowerall.eu mailbox password was shared in a chat screenshot and should be changed.
+
+**Technical notes**
+- Images: added `hero-seedling-rows.jpg`, `challenge-farmers-briefing.jpg`, `barriers-knowledge-national-park.jpg` and `barriers-voice-olive-grove.jpg`. Removed the unused `hero.jpg` and `field-trials.jpg`. In `media.ts`, `about` is renamed to `challenge`, and `barriers.knowledge` / `barriers.voice` are new.
+- Tokens: `--size-funding-logo` (2.5rem) replaces `--size-funding-logo-xl/lg/md/sm`. New `--text-caption` (0.75rem) and `--color-text-subtle` (forest-700 at 70% on white, about 4.65:1, the lightest mix that passes AA; do not lighten further), exposed as `Text` size `xs` and tone `subtle`.
+- Messages: removed `footer.nationalFunders`; added `newsletter.status.{success,already,invalid,error}`. 154 keys.
+- Newsletter: a server action (`src/app/actions/newsletter.ts`) calls the Mailchimp Marketing API with plain `fetch`, so no new dependency was added. The credentials are read only on the server, in `src/lib/env.ts`. `site.newsletter.action` was removed. `.env.example` lists the two variables and is the only env file allowed into git.
+
+**Checks**
+typecheck pass · lint pass · i18n pass (154 keys) · build pass · checked at 1440 and 390 in en (hero, The Challenge, Barriers cards, funding row on one line at 1440 and wrapping at 390, no horizontal overflow) · newsletter error path checked in the browser at 1440
+
 ### 2026-12-16
 
 **Summary**

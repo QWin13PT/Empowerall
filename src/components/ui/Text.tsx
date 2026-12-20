@@ -7,10 +7,12 @@ const textVariants = cva("text-pretty font-body", {
       lg: "text-body-lg",
       md: "text-body",
       sm: "text-body-sm",
+      xs: "text-caption",
     },
     tone: {
       default: "text-text",
       muted: "text-text-muted",
+      subtle: "text-text-subtle",
       inverse: "text-text-inverse",
       inverseMuted: "text-text-inverse-muted",
     },

@@ -23,6 +23,7 @@ const twMerge = extendTailwindMerge({
             "body-lg",
             "body",
             "body-sm",
+            "caption",
             "eyebrow",
             "stat",
             "stat-range",
